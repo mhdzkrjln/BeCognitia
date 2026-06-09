@@ -72,7 +72,6 @@ module.exports = {
           .json({ message: "Data peminjaman tidak ditemukan" });
       }
       if (return_date && !loan.return_date) {
-        // A. Tambah stok buku kembali
         const book = await Book.findByPk(loan.book_id);
         if (book) {
           book.copies_owned += 1;
